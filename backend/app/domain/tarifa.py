@@ -69,7 +69,8 @@ def _divisao_teto(dividendo: timedelta, divisor: timedelta) -> int:
 
 def horas_adicionais_iniciadas(permanencia: timedelta) -> int:
     """Quantidade de horas adicionais *iniciadas* após a primeira hora (R03)."""
-    excedente = permanencia - PRIMEIRA_HORA
+    minutos_completos = int(permanencia.total_seconds() // 60)
+    excedente = timedelta(minutes=minutos_completos) - PRIMEIRA_HORA
     if excedente <= timedelta(0):
         return 0
     return _divisao_teto(excedente, HORA_ADICIONAL)

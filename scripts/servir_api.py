@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sobe a API do ParkFlow com um banco TEMPORÁRIO (nunca toca em backend/parkflow.db).
 
-Uso (versão correta, para treinar e validar os testes do desafio):
+Uso (API local para treinamento e validação dos testes do desafio):
 
     python scripts/servir_api.py --porta 8100
 

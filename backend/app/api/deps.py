@@ -11,15 +11,15 @@ from sqlalchemy.orm import Session
 
 from app.core.clock import Relogio
 from app.core.config import Settings
-from app.domain.erros import NaoAutenticado
+from app.domain.erros import AcessoNegado, NaoAutenticado
 from app.repositories.configuracao_repository import ConfiguracaoRepository
 from app.repositories.estadia_repository import EstadiaRepository
 from app.repositories.usuario_repository import UsuarioRepository
 from app.services.auth import (
     PERFIL_ADMIN,
+    PERFIL_OPERADOR,
     AuthService,
     UsuarioAutenticado,
-    exigir_perfil,
 )
 from app.services.estacionamento import EstacionamentoService
 
@@ -69,8 +69,12 @@ def obter_usuario_atual(
 UsuarioDep = Annotated[UsuarioAutenticado, Depends(obter_usuario_atual)]
 
 
+_NIVEL_PERFIL = {PERFIL_OPERADOR: 1, PERFIL_ADMIN: 2}
+
+
 def exigir_admin(usuario: UsuarioDep) -> UsuarioAutenticado:
-    exigir_perfil(usuario, PERFIL_ADMIN)
+    if _NIVEL_PERFIL.get(usuario.perfil, 0) < _NIVEL_PERFIL[PERFIL_OPERADOR]:
+        raise AcessoNegado("Seu perfil não tem permissão para esta operação.")
     return usuario
 
 

@@ -1,15 +1,15 @@
 # ParkFlow — Laboratório de Testes com IA
 
-O ParkFlow é um sistema de **gestão de estacionamento** que funciona corretamente e acompanha uma suíte de testes
+O ParkFlow é um sistema de **gestão de estacionamento** com regras de negócio documentadas e uma suíte de testes
 **intencionalmente incompleta**. Ele é a base do laboratório **Uso de IA para Testes**: ao longo de três encontros você
-planeja casos de teste, automatiza-os com Pytest e testa uma API desconhecida em busca de defeitos, sempre usando a IA
-como assistente e verificando criticamente o que ela produz.
+investiga o sistema em busca de comportamentos que contrariam o contrato, automatiza testes com Pytest e testa uma API
+desconhecida, sempre usando a IA como assistente e verificando criticamente o que ela produz.
 
 ## Objetivo do laboratório
 
-| Encontro | Tema                              | Prática (30 min)                                                         |
+| Encontro | Tema                              | Prática                                                                  |
 |---------:|-----------------------------------|--------------------------------------------------------------------------|
-| 1        | Planejamento de testes            | Matriz com seis casos de teste elaborados com apoio da IA                |
+| 1        | Investigação de defeitos          | Investigar código, requisitos e Swagger e registrar evidências           |
 | 2        | Automação com Pytest              | Teste parametrizado com funções reais do ParkFlow e leitura da cobertura |
 | 3        | Caçadores de Bugs                 | Testes HTTP (Pytest + HTTPX) contra uma API com defeitos                 |
 
@@ -19,8 +19,8 @@ como assistente e verificando criticamente o que ela produz.
 backend/       API FastAPI + suíte inicial de testes em backend/tests/
 frontend/      interface React (para ver o sistema funcionando; os testes são do backend)
 docs/          REQUISITOS.md (regras de negócio R01–R12) · ARQUITETURA.md
-atividades/    aula1.md · aula2.md · desafio/ (DESAFIO.md, RELATORIO_TEMPLATE.md e tests/)
-scripts/       rastreabilidade.py (matriz requisito × teste) · servir_api.py (API correta temporária para treino)
+atividades/    aula1.md · RELATORIO_INVESTIGACAO.md · aula2.md · desafio/ (DESAFIO.md, RELATORIO_TEMPLATE.md e tests/)
+scripts/       rastreabilidade.py (matriz requisito × teste) · servir_api.py (API local temporária para treinamento)
 .github/       pipeline de integração contínua (testes, cobertura e evidências)
 Makefile       atalhos dos comandos mais usados
 ```
@@ -67,6 +67,10 @@ make run-backend
 make run-frontend
 ```
 
+- API: <http://localhost:8000>
+- Swagger (documentação interativa): <http://localhost:8000/docs>
+- Verificação rápida: <http://localhost:8000/health>
+
 ### Usuários de demonstração
 
 | Usuário    | Senha          | Perfil                                  |
@@ -74,7 +78,19 @@ make run-frontend
 | `admin`    | `admin123`     | tudo, inclusive alterar a capacidade    |
 | `operador` | `operador123`  | operação do dia a dia (sem configuração)|
 
-São credenciais **só de laboratório**. Para trocá-las, copie `backend/.env.example` para `backend/.env`, altere
+São credenciais **só de laboratório**.
+
+### Como usar o Swagger
+
+1. Abra <http://localhost:8000/docs>.
+2. Em **`POST /auth/login`** clique em *Try it out*, informe `{"usuario": "...", "senha": "..."}` e execute.
+3. Copie o valor de `access_token` da resposta.
+4. Clique em **Authorize** (cadeado, no topo), cole **somente o token** e confirme.
+5. Execute os demais endpoints com *Try it out*. Para trocar de usuário, faça novo login e autorize de novo.
+
+Também é possível usar `curl`, HTTPie, Postman ou o cliente HTTP do seu editor.
+
+Para trocar as senhas de demonstração, copie `backend/.env.example` para `backend/.env`, altere
 `PARKFLOW_ADMIN_SENHA` / `PARKFLOW_OPERADOR_SENHA` e reinicie a API (as senhas são gravadas com hash).
 
 ## Como executar os testes
@@ -114,9 +130,10 @@ http://localhost:8000/docs quando o backend está em execução. Resumo da tarif
 
 ## Como realizar as atividades
 
-Cada encontro tem **uma única prática de 30 minutos**, descrita passo a passo:
+Cada encontro tem uma prática, descrita passo a passo:
 
-1. [`atividades/aula1.md`](atividades/aula1.md) — matriz com seis casos de teste (sem código).
+1. [`atividades/aula1.md`](atividades/aula1.md) — investigação do sistema e registro de evidências em
+   [`RELATORIO_INVESTIGACAO.md`](atividades/RELATORIO_INVESTIGACAO.md) (sem código a desenvolver).
 2. [`atividades/aula2.md`](atividades/aula2.md) — teste parametrizado com Pytest e leitura da cobertura.
 3. [`atividades/desafio/DESAFIO.md`](atividades/desafio/DESAFIO.md) — desafio de caixa-preta.
 
@@ -130,10 +147,10 @@ Cada encontro tem **uma única prática de 30 minutos**, descrita passo a passo:
 ## Como participar do desafio final
 
 O desafio da terceira aula usa uma API com defeitos que roda em um servidor do laboratório; você recebe apenas o endereço.
-Treine antes contra a API correta:
+Treine antes contra a API local de treinamento:
 
 ```bash
-# terminal 1 — API correta (porta 8100, banco temporário)
+# terminal 1 — API local para treinamento (porta 8100, banco temporário)
 make desafio-local
 ```
 

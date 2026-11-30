@@ -2,8 +2,9 @@
 
 **Duração da prática:** 30 minutos · **Material:** `backend/tests/` · **Pré-requisito:** ambiente instalado (veja o `README.md`)
 
-Nesta prática você transforma parte da matriz da Aula 1 em **um teste automatizado parametrizado**, usando funções
-reais do ParkFlow.
+Na Aula 1 você investigou o ParkFlow comparando o código com `docs/REQUISITOS.md`. Agora você usa os **requisitos** e o
+que aprendeu na investigação — em especial a importância dos **limites** de cada regra — para construir **um teste
+automatizado parametrizado** com Pytest, usando funções reais do ParkFlow.
 
 **Entrega:** o teste parametrizado funcionando e a cobertura observada.
 

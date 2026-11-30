@@ -1,75 +1,70 @@
-# Aula 1 — Planejamento de testes com IA
+# Aula 1 — Investigação de Defeitos no ParkFlow
 
-**Duração da prática:** 30 minutos · **Material:** `docs/REQUISITOS.md` · **Código:** nenhum
+**Formato:** duplas · **Duração:** 40 minutos · **Código a desenvolver:** nenhum
 
-Nesta prática você **não escreve código**: você planeja seis casos de teste, usando a IA como assistente. A IA propõe;
-a decisão e a conferência são suas.
+## A missão
 
-**Entrega:** uma matriz com seis casos, identificando **requisito**, **entrada** e **resultado esperado**.
+Uma equipe recebeu o ParkFlow para avaliação técnica. A aplicação está funcionando, mas há suspeitas de
+comportamentos que não correspondem às regras de negócio.
 
-| Etapa | Atividade                                   | Tempo  |
-|------:|---------------------------------------------|-------:|
-| 1     | Analisar as regras R01, R02, R03 e R06      | 5 min  |
-| 2     | Elaborar seis casos de teste com a IA       | 15 min |
-| 3     | Revisar os resultados esperados             | 10 min |
+Sua missão é **investigar o sistema, identificar possíveis falhas e apresentar evidências** que sustentem suas conclusões.
 
----
+Você pode analisar o código, consultar os requisitos, executar operações no Swagger e utilizar ferramentas de IA para
+apoiar a investigação.
 
-## Etapa 1 — Analisar as regras (5 min)
+> Não é necessário desenvolver código, escrever testes automatizados ou corrigir a aplicação.
 
-Abra `docs/REQUISITOS.md` e leia **R01, R02, R03 e R06** (e a tabela de tarifas no início do documento).
+## O que você pode fazer
 
-- Qual é o valor cobrado em cada faixa de permanência?
-- O que acontece **exatamente** em 15 minutos? E em 60 minutos?
-- O que o sistema faz quando a mesma placa tenta entrar duas vezes?
+- Explorar livremente o **código-fonte** (`backend/app/`).
+- Consultar o contrato em **`docs/REQUISITOS.md`**.
+- Usar o **Swagger** (<http://localhost:8000/docs>).
+- Executar **requisições HTTP** (Swagger, `curl` ou outra ferramenta).
+- Analisar **respostas JSON** (código HTTP, corpo, códigos de erro).
+- Pedir à **IA** que explique trechos de código e sugira hipóteses.
+- **Comparar** a implementação com o contrato.
 
-Anote, com suas palavras, uma frase por regra. Você vai usá-las para conferir a IA.
+## Antes de começar
 
-## Etapa 2 — Elaborar seis casos com a IA (15 min)
+A instalação e a inicialização da API (veja o [`README.md`](../README.md)) devem estar prontas **antes** da contagem
+de tempo. Confirme que <http://localhost:8000/docs> abre e que você consegue fazer login.
 
-Peça à IA casos de teste para as regras da etapa anterior. Os seis casos obrigatórios são:
+## Dinâmica (40 minutos)
 
-| Caso | Cenário                                    |
-|-----:|--------------------------------------------|
-| 1    | permanência de **14 minutos**              |
-| 2    | permanência de **15 minutos**              |
-| 3    | permanência de **16 minutos**              |
-| 4    | permanência de **60 minutos**              |
-| 5    | permanência de **61 minutos**              |
-| 6    | **placa duplicada** (mesma placa entra duas vezes) |
+| Etapa                      | Tempo  | Atividade                                                                  |
+|----------------------------|-------:|----------------------------------------------------------------------------|
+| 1. Apresentação da missão  | 5 min  | Compreender o desafio e os recursos disponíveis.                           |
+| 2. Exploração livre        | 15 min | Investigar código, requisitos, Swagger e estrutura da aplicação.           |
+| 3. Reprodução das suspeitas| 15 min | Executar cenários, analisar respostas e reunir evidências.                 |
+| 4. Relatório e discussão   | 5 min  | Registrar as descobertas e apresentar conclusões.                          |
 
-> **Prompt sugerido:** *"Você é analista de QA sênior. Com base nas regras abaixo, proponha casos de teste para
-> permanências de 14, 15, 16, 60 e 61 minutos e para entrada de placa duplicada. Para cada caso informe: requisito,
-> entrada, resultado esperado e a justificativa. Não escreva código."* + cole as regras R01, R02, R03 e R06.
+## Como registrar a investigação
 
-Preencha a matriz abaixo (uma linha por caso):
+Para **cada suspeita** investigada, preencha uma ficha do modelo
+[`RELATORIO_INVESTIGACAO.md`](RELATORIO_INVESTIGACAO.md), com:
 
-| Caso | Requisito | Entrada | Resultado esperado |
-|-----:|-----------|---------|--------------------|
-| 1    |           |         |                    |
-| 2    |           |         |                    |
-| 3    |           |         |                    |
-| 4    |           |         |                    |
-| 5    |           |         |                    |
-| 6    |           |         |                    |
+1. identificação da dupla;
+2. requisito investigado;
+3. arquivo, função ou endpoint analisado;
+4. descrição da suspeita;
+5. entrada ou operação usada para reproduzir;
+6. resultado esperado conforme o contrato;
+7. resultado efetivamente observado;
+8. evidência (trecho de código, resposta JSON ou captura do Swagger);
+9. conclusão: **falha confirmada** ou **hipótese não comprovada**.
 
-Dicas: para as permanências, informe a entrada e a saída (por exemplo, entrada às 14:00 e saída às 14:15); no caso 6,
-informe também o **código de erro** e o que **não** pode mudar no sistema.
+## Como será avaliado
 
-## Etapa 3 — Revisar os resultados esperados (10 min)
+Importa a **qualidade da investigação e das evidências**, não apenas a quantidade de defeitos encontrados.
+Uma hipótese bem investigada e **não comprovada** é um resultado válido e valioso — desde que você mostre como chegou a ela.
 
-Compare **cada** resultado esperado proposto pela IA com o texto de `docs/REQUISITOS.md`.
+## Sobre o uso da IA
 
-1. Algum valor ou código de erro está diferente da regra? Corrija a matriz e anote o que a IA errou.
-2. Os limites estão corretos? Lembre que a regra trata 15 minutos **exatos** e 60 minutos **exatos** de forma específica.
-3. Para o caso 6, a IA considerou `abc1234` e `ABC1234` como a mesma placa?
-4. Discuta com a turma: *por que não basta confiar no resultado esperado que a IA devolveu?*
-
-Ao final, a matriz com os seis casos revisados é a sua entrega.
-
----
+- Dê à IA **contexto**: cole a regra de `docs/REQUISITOS.md` e o trecho de código relevante.
+- Trate as respostas da IA como **hipóteses**, não como fatos: confirme cada uma no contrato e na execução real.
+- Uma explicação plausível do código **não prova** que o sistema se comporta como o contrato exige — **execute e observe**.
 
 ### Checklist de saída
-- [ ] Matriz com seis casos (14, 15, 16, 60, 61 minutos e placa duplicada)
-- [ ] Cada caso com requisito, entrada e resultado esperado
-- [ ] Pelo menos um erro ou imprecisão da IA identificado (ou a confirmação de que não houve)
+- [ ] Pelo menos uma ficha de investigação preenchida, com evidência anexada
+- [ ] Cada conclusão separa claramente o que foi **confirmado** do que é apenas **hipótese**
+- [ ] Resultado esperado de cada ficha extraído de `docs/REQUISITOS.md`, não da IA

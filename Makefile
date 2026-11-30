@@ -22,7 +22,7 @@ cov:             ## cobertura de linhas e branches
 rastreabilidade: ## quais regras (R01..R12) têm testes?
 	backend/.venv/bin/python scripts/rastreabilidade.py
 
-desafio-local:   ## API CORRETA (porta 8100, banco temporário) para treinar os testes do desafio
+desafio-local:   ## API local para treinamento (porta 8100, banco temporário) dos testes do desafio
 	backend/.venv/bin/python scripts/servir_api.py --porta 8100
 
 desafio-testes:  ## testes do desafio via HTTP (PARKFLOW_URL aponta para a API; padrão: http://127.0.0.1:8100)
