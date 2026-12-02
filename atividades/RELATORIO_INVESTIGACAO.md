@@ -1,6 +1,6 @@
-# Relatório de Investigação — ParkFlow
+# Relatório de Investigação — Aula 1
 
-**Dupla:** ______________________________  **Data:** ____/____/______
+**Nome:** ______________________________  **Data:** ____/____/______
 
 Preencha **uma ficha por suspeita** (copie o bloco abaixo quantas vezes precisar).
 Avaliamos a qualidade da investigação e das evidências, não só a quantidade de defeitos.
@@ -11,7 +11,7 @@ Avaliamos a qualidade da investigação e das evidências, não só a quantidade
 
 | Campo | Preenchimento |
 |-------|---------------|
-| **1. Identificação da dupla** | nomes: |
+| **1. Nome completo do aluno** | nomes: |
 | **2. Requisito investigado** | (ex.: Rxx) |
 | **3. Arquivo, função ou endpoint analisado** | |
 | **4. Descrição da suspeita** | O que parecia estar errado e por quê? |
@@ -27,7 +27,7 @@ Avaliamos a qualidade da investigação e das evidências, não só a quantidade
 
 | Campo | Preenchimento |
 |-------|---------------|
-| **1. Identificação da dupla** | |
+| **1. Nome completo do aluno** | |
 | **2. Requisito investigado** | |
 | **3. Arquivo, função ou endpoint analisado** | |
 | **4. Descrição da suspeita** | |
@@ -41,6 +41,6 @@ Avaliamos a qualidade da investigação e das evidências, não só a quantidade
 
 ## Fechamento (para a discussão de 5 minutos)
 
-- Principal descoberta da dupla:
+- Principal descoberta:
 - Uma sugestão da IA que **não** se confirmou (ou "nenhuma"):
-- O que a dupla investigaria a seguir, se tivesse mais tempo:
+- O que você investigaria a seguir, se tivesse mais tempo:

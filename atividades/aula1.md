@@ -1,6 +1,6 @@
 # Aula 1 — Investigação de Defeitos no ParkFlow
 
-**Formato:** duplas · **Duração:** 40 minutos · **Código a desenvolver:** nenhum
+**Formato:** Individual · **Duração:** 40 minutos · **Código a desenvolver:** nenhum
 
 ## A missão
 
@@ -43,15 +43,14 @@ de tempo. Confirme que <http://localhost:8000/docs> abre e que você consegue fa
 Para **cada suspeita** investigada, preencha uma ficha do modelo
 [`RELATORIO_INVESTIGACAO.md`](RELATORIO_INVESTIGACAO.md), com:
 
-1. identificação da dupla;
-2. requisito investigado;
-3. arquivo, função ou endpoint analisado;
-4. descrição da suspeita;
-5. entrada ou operação usada para reproduzir;
-6. resultado esperado conforme o contrato;
-7. resultado efetivamente observado;
-8. evidência (trecho de código, resposta JSON ou captura do Swagger);
-9. conclusão: **falha confirmada** ou **hipótese não comprovada**.
+1. requisito investigado;
+2. arquivo, função ou endpoint analisado;
+3. descrição da suspeita;
+4. entrada ou operação usada para reproduzir;
+5. resultado esperado conforme o contrato;
+6. resultado efetivamente observado;
+7. evidência (trecho de código, resposta JSON ou captura do Swagger);
+8. conclusão: **falha confirmada** ou **hipótese não comprovada**.
 
 ## Como será avaliado
 
