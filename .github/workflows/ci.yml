@@ -1,8 +1,8 @@
 name: CI — ParkFlow (laboratório)
 
 # Executa a suíte de testes do backend e publica as evidências (cobertura e rastreabilidade).
-# A cobertura é apenas INFORMATIVA: é medida e exibida, mas não há Quality Gate
-# (nenhum --cov-fail-under) — o pipeline só falha se algum teste falhar.
+# Execução dos testes e validação do Quality Gate de cobertura são etapas separadas:
+# o Pytest só mede e gera os relatórios; quem aprova ou reprova a cobertura é o `coverage report`.
 on:
   push:
   pull_request:
@@ -40,6 +40,12 @@ jobs:
           --cov-branch
           --cov-report=term-missing
           --cov-report=xml:coverage.xml
+
+      # Quality Gate: lê o arquivo .coverage gerado pelo Pytest (linhas + branches, conforme pyproject.toml)
+      # e reprova o pipeline se a cobertura total ficar abaixo de 80 %.
+      - name: Validar Quality Gate de cobertura (mínimo 80%)
+        working-directory: backend
+        run: python -m coverage report --fail-under=80
 
       # É análise estática (AST): roda mesmo que algum teste tenha falhado, para a matriz sempre existir.
       - name: Gerar matriz de rastreabilidade requisito × teste
